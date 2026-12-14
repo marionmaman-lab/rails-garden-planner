@@ -1,3 +1,9 @@
+<h1><%= @garden.name %></h1>
+
+<% if @garden.photo.attached? %>
+  <%= cl_image_tag @garden.photo.key, height: 300, width: 600, crop: :fill %>
+<% end %>
+
 <div class="row">
     <% @garden.plantings.each do |planting| %>
     <div class="col-12 col-md-4 mb-3">
