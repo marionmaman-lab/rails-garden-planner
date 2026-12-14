@@ -7,9 +7,6 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
-puts "Cleaning database..."
-Plant.destroy_all
-
 plants = [
   { name: "Tomate cerise", description: "Petites tomates sucrées, adore le soleil.", instruction: "À planter près du basilic, arroser au pied.", difficulty: 2 },
   { name: "Basilic", description: "Aromatique de l'été, à arroser sans mouiller les feuilles.", instruction: "À planter près des tomates.", difficulty: 1 },
@@ -22,12 +19,7 @@ plants = [
 puts "creating ..."
 plants.each do |plant|
   p plant[:name]
-  Plant.create!(
-    name: plant[:name],
-    description: plant[:description],
-    instruction: plant[:instruction],
-    difficulty: plant[:difficulty]
-  )
+  Plant.find_or_initialize_by(name: plant[:name]).update!(plant)
 end
 
-puts "Finished! #{Plant.count} plants created"
+puts "Finished! #{Plant.count} plants in the database"
