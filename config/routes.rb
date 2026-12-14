@@ -13,7 +13,7 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
   resources :gardens, only: [:index, :show, :new, :create] do
-    resources :plantings, only: [:new, :create]
+    resources :plantings, only: [:create]
   end
 
   resources :plantings, only: [:destroy]
