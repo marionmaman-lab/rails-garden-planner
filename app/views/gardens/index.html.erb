@@ -9,6 +9,9 @@
     <% @gardens.each do |garden| %>
       <div class="col-12 col-md-4 mb-3">
         <div class="card">
+          <% if garden.photo.attached? %>
+             <%= cl_image_tag garden.photo.key, height: 200, width: 400, crop: :fill, class: "card-img-top" %>
+           <% end %>
           <div class="card-body">
             <h5 class="card-title"><%= garden.name %></h5>
             <span class="badge text-bg-success"><%= garden.plants.count %></span>

@@ -1,3 +1,5 @@
+require "open-uri"
+
 # This file should ensure the existence of records required to run the application in every environment (production,
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
@@ -23,3 +25,21 @@ plants.each do |plant|
 end
 
 puts "Finished! #{Plant.count} plants in the database"
+
+gardens = [
+  { name: "Potager du dimanche", photo_url: "https://cdn.sortiraparis.com/images/80/105577/1046453-visuel-paris-5e-jardin-des-plantes-museum-printemps-fleurs.jpg" },
+  { name: "Balcon fleuri", photo_url: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR16-RZkS2AfnVvnoqFkeE212_lpHGgy2tvsqXJmjA2GQ&s=10" }
+]
+
+puts "creating gardens ..."
+gardens.each do |data|
+  garden = Garden.find_or_initialize_by(name: data[:name])
+  next if garden.photo.attached?
+
+  file = URI.parse(data[:photo_url]).open("User-Agent" => "GardenPlanner/1.0")
+  garden.photo.attach(io: file, filename: "#{data[:name].parameterize}.jpg", content_type: file.content_type)
+  garden.save!
+  p garden.name
+end
+
+puts "Finished! #{Plant.count} plants and #{Garden.count} gardens in the database"
