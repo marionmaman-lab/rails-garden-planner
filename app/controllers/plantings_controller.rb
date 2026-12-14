@@ -1,10 +1,5 @@
 class PlantingsController < ApplicationController
 
-  def new
-    @garden = Garden.find(params[:garden_id])
-    @planting = Planting.new
-  end
-
   def create
     @garden = Garden.find(params[:garden_id])
     @planting = Planting.new(planting_params)
