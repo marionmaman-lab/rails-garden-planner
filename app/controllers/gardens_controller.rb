@@ -8,6 +8,7 @@ class GardensController < ApplicationController
   #page d'un jardin
   def show
     @garden = Garden.find(params[:id])
+    @planting = Planting.new
   end
 
   #formulaire d'un jardin

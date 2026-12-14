@@ -12,7 +12,7 @@ class PlantingsController < ApplicationController
     if @planting.save
       redirect_to garden_path(@garden)
     else
-      render :new, status: :unprocessable_entity
+      render "gardens/show", status: :unprocessable_entity
     end
   end
 

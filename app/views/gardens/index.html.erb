@@ -1,0 +1,24 @@
+<div class="container my-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Mes jardins</h1>
+    <%= link_to "Nouveau jardin", new_garden_path, class: "btn btn-success" %>
+  </div>
+
+  <div class="row">
+    <% @gardens.each do |garden| %>
+      <div class="col-12 col-md-4 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title"><%= garden.name %></h5>
+            <span class="badge text-bg-success"><%= garden.plants.count %></span>
+            <div>
+            <%= link_to "Voir le jardin",garden_path(garden), class: "btn btn-outline-success" %>
+            </div>
+            </div>
+        </div>
+      </div>
+    <% end %>
+  </div>
+
+</div>

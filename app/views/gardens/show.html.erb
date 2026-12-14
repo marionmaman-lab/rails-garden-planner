@@ -1,0 +1,25 @@
+<div class="row">
+    <% @garden.plantings.each do |planting| %>
+    <div class="col-12 col-md-4 mb-3">
+      <div class="col-12 col-md-4 mb-3">
+        <div class="card">
+          <div class="card-body">
+            <h5 class="card-title"><%= planting.plant.name %></h5>
+            <span class="badge text-bg-success"><%= planting.plant.difficulty %></span>
+            <p class="card-title"><%= planting.plant.description %></p>
+            <p class="card-title"><%= planting.plant.instruction %></p>
+            <div>
+              <%= link_to "Supprimer", planting_path(planting), data: { turbo_method: :delete, turbo_confirm: "Are you sure ?" } , class: "btn btn-sm btn-outline-danger" %>
+            </div>
+            </div>
+        </div>
+    <% end %>
+
+  <%= simple_form_for [@garden, @planting] do |f| %>
+  <p> planter une plante </p>
+  <%= f.association :plant, label_method: :name, value_method: :id %>
+  <%= f.input :comment %>
+  <%= f.submit %>
+<% end %>
+
+  </div>
